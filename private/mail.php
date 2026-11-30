@@ -166,7 +166,8 @@ function smtpSend(array $config, string $address, string $subject, string $body,
             CURLOPT_INFILE => $stream,
             CURLOPT_INFILESIZE => strlen($message),
             CURLOPT_CONNECTTIMEOUT => 10,
-            CURLOPT_TIMEOUT => 20,
+            // Der netcup-SMTP-Server braucht teils knapp 20 Sekunden für einen Versand.
+            CURLOPT_TIMEOUT => 60,
             CURLOPT_RETURNTRANSFER => true,
         ]);
         if (curl_exec($curl) === false) {
