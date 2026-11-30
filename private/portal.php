@@ -150,10 +150,11 @@ try {
             if ($address && allowRequest($db, 'ip:' . hash('sha256', $ip), 20, 3600) &&
                 allowRequest($db, 'address:' . hash('sha256', $address), 5, 3600)) {
                 $known = $role === 'admin'
-                    ? hash_equals($config['admin_email'], $address)
+                    ? hash_equals(mb_strtolower($config['admin_email']), mb_strtolower($address))
                     : (bool) query($db, 'SELECT 1 FROM tickets WHERE email = ? LIMIT 1', [$address])->fetchColumn();
                 if ($known) {
-                    queueMail($db, $address, $role);
+                    // Der Admin-Link geht immer an die konfigurierte Schreibweise der Adresse.
+                    queueMail($db, $role === 'admin' ? $config['admin_email'] : $address, $role);
                 }
             }
             $notice = 'Wenn zu dieser Adresse ein Zugang besteht, erhalten Sie in Kürze eine E-Mail mit einem Anmeldelink.';

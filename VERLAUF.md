@@ -207,6 +207,12 @@ Der Updater liest den freigegebenen Branch über HTTPS aus dem öffentlichen Git
 
 Paket: `Waxenberger-Ticketportal-Vollpaket-v1.0.3.zip`.
 
+## 25. Version 1.0.4 mit zuverlässigerem Admin-Anmeldelink
+
+Die Admin-Adresse wird beim Anfordern des Anmeldelinks ohne Rücksicht auf Groß- und Kleinschreibung verglichen. Eine Eingabe wie `Info@…` vom Smartphone führt damit ebenfalls zum Link. Der Link geht an die Schreibweise aus `private/config.php`.
+
+Der SMTP-Versand darf bis zu 60 statt 20 Sekunden dauern. Beim netcup-Mailserver dauerte eine Testmail 18 Sekunden. Ein Admin-Link über `admin-login.php --send` war zuvor mit cURL 28 abgebrochen.
+
 ## Installation und Betrieb
 
 - [README.md](README.md) beschreibt Voraussetzungen, Neuinstallation, Update und Bedienung.

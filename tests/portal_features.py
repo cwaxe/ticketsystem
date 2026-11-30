@@ -170,6 +170,17 @@ class PortalFeatures(unittest.TestCase):
             _, _, body = self.http('', cookie)
         return self.http(path, cookie, dict(data, csrf=self.csrf(body)), files)
 
+    def test_admin_link_ignores_address_case(self):
+        status, headers, body = self.http('?admin=1')
+        self.assertEqual(status, 200)
+        cookie = headers['Set-Cookie'].split(';')[0]
+        status, _, _ = self.http('?admin=1', cookie,
+            dict(csrf=self.csrf(body), action='request', role='admin', email='Admin@Example.com'))
+        self.assertEqual(status, 200)
+        queued = self.database().execute(
+            "SELECT email FROM outbox WHERE role = 'admin' AND ticket_id IS NULL").fetchall()
+        self.assertEqual(queued, [('admin@example.com',)])
+
     def test_system_settings_navigation(self):
         sections = {'?signatur=1': 'E-Mail-Signatur', '?sicherung=1': 'Datensicherung', '?updates=1': 'Updates'}
         admin = self.page('', self.admin)
